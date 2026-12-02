@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Playwright bench</title>
+  <style>
+    body { font: 14px/1.4 system-ui, sans-serif; margin: 24px; }
+    td { padding: 2px 8px; border-bottom: 1px solid #ddd; }
+  </style>
+</head>
+<body>
+  <h1 id="title">Playwright bench</h1>
+
+  <form id="login">
+    <input id="email" type="email" placeholder="Email">
+    <input id="password" type="password" placeholder="Password">
+    <button id="submit" type="submit">Sign in</button>
+  </form>
+  <p id="greeting"></p>
+  <button id="reset" type="button">Reset</button>
+
+  <table id="rows"><tbody></tbody></table>
+
+  <script>
+    // 1000 rows: payload for allTextContents() and a tall page for full-page screenshots.
+    const tbody = document.querySelector('#rows tbody');
+    for (let i = 0; i < 1000; i++) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${i}</td><td>user${i}@example.com</td><td>${i % 3 === 0 ? 'active' : 'blocked'}</td>`;
+      tbody.appendChild(tr);
+    }
+
+    // The greeting appears synchronously, so expect() never has to wait for a poll interval:
+    // the form scenario measures the client and the protocol, not the page.
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+    const greeting = document.getElementById('greeting');
+    document.getElementById('login').addEventListener('submit', (e) => {
+      e.preventDefault();
+      greeting.textContent = 'Hello, ' + email.value;
+    });
+    document.getElementById('reset').addEventListener('click', () => {
+      greeting.textContent = '';
+      email.value = '';
+      password.value = '';
+    });
+  </script>
+</body>
+</html>

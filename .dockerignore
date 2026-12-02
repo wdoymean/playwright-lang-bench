@@ -1,0 +1,8 @@
+node/node_modules
+node/test-results
+python/.venv
+python/**/__pycache__
+java/target
+java/cp.txt
+results
+.git

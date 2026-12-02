@@ -1,0 +1,6 @@
+Java suite, 40 tests, wall time ms, 5 runs sorted (Docker, same image, 2026-12-02)
+workers=1 default:      9988 10047 10237 10326 10519
+workers=1 skip+system:  9101 9194 9224 9310 9346
+workers=4 default:      6442 6470 6527 6645 6689
+workers=4 skip+system:  5363 5370 5394 5656 5799
+skip+system = PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 PLAYWRIGHT_NODEJS_PATH=$(which node)
